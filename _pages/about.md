@@ -17,6 +17,4 @@ profile:
   image: Profile_Pic.jpg
 ---
 
-I am an Assistant Professor of Economics in the [Department of Economics](https://econ.fss.um.edu.mo/) at the [University of Macau](https://www.um.edu.mo/). I received my Ph.D. in Economics from the University of Maryland, College Park in 2023, and previously studied Economics, Finance, and Statistics at Peking University.
-
-My research focuses on **Applied Microeconomic Theory** and **Industrial Organization**, with particular interests in auction and procurement design, dynamic contests, and competition policy.
+I am an Assistant Professor of Economics in the [Department of Economics](https://econ.fss.um.edu.mo/) at the [University of Macau](https://www.um.edu.mo/). My research interests include **Applied Microeconomic Theory** and **Industrial Organization**, with a focus on auctions, contests, and competition policy.
