@@ -1,0 +1,92 @@
+# Working Papers
+# --------------
+# To add or update a working paper, edit this list.
+# Optional fields: status, slides_url, coauthors, keywords.
+# Papers are displayed in the order listed below.
+
+- id: wp-1
+  title: "On Rent Dissipation in Dynamic Multi-battle Contests"
+  paper_url: "assets/papers/rent_dissipation_dynamic_multibattle_contests.pdf"
+  coauthors:
+    - name: Qiang Fu
+      url: https://www.qiangfueconomics.net/
+    - name: Junchi Li
+    - name: Zenan Wu
+      url: https://www.zenanwu.com/
+  slides_url: "assets/slides/Multibattle_Slides_v7_30mins.pdf"
+  abstract: >-
+    We study dynamic multi-battle contests and examine how the contest structure shapes dynamic incentives and determines the extent of rent dissipation. A discouragement effect often arises—such as in tug-of-war and best-of-K contests—preventing full rent dissipation even when the series can extend infinitely. We identify a structural property, exchangeability, that contributes to the effect. Leveraging this insight, we establish a necessary and sufficient condition for almost-full rent dissipation. As an application, we introduce the iterated incumbency contest, which illustrates how volatility in the surrounding environment sustains dynamic incentives and generates almost-full rent dissipation, and thus offers insights into various competitive phenomena.
+  keywords:
+    - dynamic competition
+    - contests
+    - rent dissipation
+
+- id: wp-2
+  title: "Diversion Networks and Horizontal Acquisitions"
+  paper_url: "assets/papers/diversion_networks_horizontal_acquisitions.pdf"
+  coauthors:
+    - name: Athos Carvalho
+    - name: Mario Leccese
+      url: https://www.marioleccese.com/
+    - name: Marco Loseto
+      url: https://mloseto.github.io/
+  abstract: >-
+    We develop a network-based screening framework to evaluate the effects of horizontal acquisitions. We show that the effect of a change in ownership can be locally decomposed into an upward-pricing-pressure (UPP) component and a network-centrality component that captures how pricing pressure propagates through the network implied by products' diversion ratios. For full mergers, the change in network centrality summarizes the unilateral effect, yielding a screening statistic with modest computational requirements. Using data from the European automobile industry, we show that changes in centrality provide substantial incremental explanatory power for predicted price effects beyond both UPP indices and changes in concentration. In screening exercises, we quantify the gains from adopting centrality-based rules, including one that can be computed without price data.
+  keywords:
+    - diversion ratio
+    - network centrality
+    - antitrust
+    - merger screening
+
+- id: wp-3
+  title: "Dynamic Seller Competition When Buyers Have Bargaining Power"
+  paper_url: "assets/papers/dynamic_seller_competition_jpe_micro.pdf"
+  coauthors:
+    - name: Dun Jia
+      url: https://jiadun.weebly.com/
+    - name: Mario Leccese
+      url: https://www.marioleccese.com/
+    - name: Andrew Sweeting
+      url: https://www.econ.umd.edu/facultyprofile/sweeting/andrew
+  status: "Revision Requested · JPE Micro"
+  abstract: >-
+    Existing models of dynamic competition assume that buyers are price-takers. We extend a well-known duopoly model where learning-by-doing lowers sellers’ costs to allow for Nash-in-Nash bargaining, and we show how buyer bargaining power and dynamics combine to affect market structure, efficiency and the recommendations of two stylized policy analyses. Moderate buyer bargaining power often increases the dynamic incentives of a leader relative to those of a laggard, as the leader will expect its lead to last longer. This can cause predicted outcomes and policy recommendations to be quite different from predictions that ignore dynamics or ignore bargaining power.
+  keywords:
+    - dynamic competition
+    - learning-by-doing
+    - bargaining power
+    - buyer power
+    - horizontal mergers
+
+- id: wp-4
+  title: "Contests with Interpersonal Projection"
+  paper_url: "assets/papers/contests_with_interpersonal_projection.pdf"
+  coauthors:
+    - name: Zenan Wu
+      url: https://www.zenanwu.com/
+    - name: Zeyu Xing
+  abstract: >-
+    Gagnon-Bartsch, Pagnozzi, and Rosato (2021) study projection bias in auctions in which only the winner pays. Motivated by unconditional investments in real-world competitions, we introduce a loser-pay component and analyze the resulting contests under projection bias. Assuming rationality, the loser-pay fraction θ—interpreted as required preliminary work—reduces the expected winner’s effort (which corresponds to the completed project’s quality) under both first- and second-price winner-pay rules. However, we show that under the second-price rule, projection bias can cause the expected winner’s effort to initially increase with θ. Conversely, under the first-price rule, the expected winner’s effort monotonically decreases in θ despite the presence of projection bias. Nevertheless, first-price contests consistently yield higher expected winner’s effort than second-price contests for any given θ and degree of projection bias. We also provide comparative statics and cross-format comparisons for the expected total effort.
+  keywords:
+    - contests
+    - procurement
+    - projection bias
+    - hybrid payment rule
+
+- id: wp-5
+  title: "Combinatorial versus Holistic Procurement: The Role of Information Frictions"
+  paper_url: "assets/papers/joint_bidding_and_info_frictions_v24.pdf"
+  coauthors:
+    - name: Qiang Fu
+      url: https://www.qiangfueconomics.net/
+    - name: Zenan Wu
+      url: https://www.zenanwu.com/
+  status: "R&R · IJIO"
+  abstract: >-
+    Large-scale infrastructure projects often involve multiple component tasks and require a range of skills. When procuring such projects, an auctioneer can either organize a combinatorial auction—which allows a firm to bid on the entire project or on individual components as independent entities—or require holistic proposals, whereby specialized firms form consortia to pool their expertise and bid jointly. This paper compares the performance of these two auction formats. In the absence of information frictions, a holistic procurement auction outperforms a combinatorial auction and achieves full allocative efficiency at lower procurement prices. However, information frictions lead to non-assortative matching of firms or strategic behavior within consortia, which may cause the holistic procurement to underperform the combinatorial auction in terms of allocative efficiency and procurement price.
+  keywords:
+    - procurement auctions
+    - complementarity
+    - joint bidding
+    - information frictions
+    - VCG auction

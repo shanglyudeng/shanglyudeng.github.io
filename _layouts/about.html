@@ -1,88 +1,161 @@
 ---
 layout: default
 ---
+{%- assign portrait_src = page.profile.image | default: 'Profile_Pic.jpg' | prepend: '/assets/img/' | relative_url -%}
+{%- assign cv_href = page.cv_pdf | default: 'assets/pdf/CV_DENG_SHANGLYU.pdf' | relative_url -%}
+{%- assign email_addr = page.email | default: site.email -%}
+{%- assign scholar_href = page.scholar_url -%}
+{%- if scholar_href == nil and site.scholar_userid -%}
+  {%- assign scholar_href = site.scholar_userid | prepend: 'https://scholar.google.com/citations?user=' | append: '&hl=en' -%}
+{%- endif -%}
 
-<!-- about.html -->
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-     {% if site.title == "blank" -%}
-     <span class="font-weight-bold">
-      {{ site.first_name }} {{ site.last_name }} 
-    </span>     
-    <span class="font-weight-bold" style="font-family: adobe-kaiti-std, sans-serif" >
-      | {{ site.Name_in_Chinese }}
-    </span> 
-    {%- else -%}{{ site.title }}{%- endif %}
-  </h1>
-  <p class="desc">{{ page.subtitle }}</p>
-</header>
+<!-- ABOUT / HERO SECTION -->
+<section id="about" class="section-anchor hero-section">
 
-<article>
-  {% if page.profile -%}
-  <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-    {%- if page.profile.image %}
-    {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
-
-    {% if page.profile.image_circular %}
-    {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-    {% else %}
-    {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-    {% endif %}
-
-    {% include figure.html 
-    path=profile_image_path 
-    class=profile_image_class
-    alt=page.profile.image -%}
-    {% endif -%}
-    {%- if page.profile.address %}
-    <div class="address">
-      {{ page.profile.address }}
+  <!-- Compact Mobile Side-by-Side Identity Header -->
+  <div class="hero-mobile-header">
+    <div class="portrait-frame portrait-mobile">
+      <img src="{{ portrait_src }}" alt="Portrait of {{ site.first_name }} {{ site.last_name }}" />
     </div>
-    {%- endif %}
-  </div>
-  {%- endif %}
-
-  <div class="clearfix">
-    {{ content }}
+    <div class="hero-mobile-id">
+      <h1 class="hero-mobile-name">{{ site.first_name }} {{ site.last_name }}</h1>
+      {%- if site.Name_in_Chinese %}
+      <div class="hero-mobile-zh">{{ site.Name_in_Chinese | strip_html }}</div>
+      {%- endif %}
+      {%- if page.position %}
+      <p class="hero-mobile-role">{{ page.position }}</p>
+      {%- endif %}
+      {%- if page.university %}
+      <p class="hero-mobile-univ">{{ page.university }}</p>
+      {%- endif %}
+    </div>
   </div>
 
-  <!-- Working Papers -->
-  <h2><a style="color: inherit;">Working Papers</a></h2>
-  {%- include wp.html %}
+  <div class="hero-grid">
+    <!-- Left Column: Desktop Heading + Bio + Actions + Metadata -->
+    <div>
+      <div class="hero-desktop-heading">
+        {%- if page.department or page.university %}
+        <p class="hero-eyebrow">
+          {%- if page.department %}{{ page.department }}{% endif %}{%- if page.department and page.university %} &middot; {% endif %}{%- if page.university %}{{ page.university }}{% endif -%}
+        </p>
+        {%- endif %}
+        <h1 class="hero-title">
+          <span>{{ site.first_name }} {{ site.last_name }}</span>
+          {%- if site.Name_in_Chinese %}
+          <span class="hero-title-zh">{{ site.Name_in_Chinese | strip_html }}</span>
+          {%- endif %}
+        </h1>
+      </div>
 
+      <div class="hero-bio">
+        {{ content }}
+      </div>
 
-  <!-- Publications -->
-  <h2><a id="research" style="color: inherit;">Publications</a></h2>
-  {%- include pubs.html %}
-  
+      <!-- Primary Action Row -->
+      <div class="hero-actions">
+        <a href="{{ cv_href }}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M9 13h6M9 17h4" />
+          </svg>
+          <span class="label-mobile">CV (PDF)</span>
+          <span class="label-desktop">Curriculum Vitae</span>
+        </a>
 
+        {%- if scholar_href %}
+        <a href="{{ scholar_href }}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-scholar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="opacity:0.8;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8.5 12 14l10-5.5L12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 11v5.5c0 1.6 2.7 3 6 3s6-1.4 6-3V11" />
+          </svg>
+          <span>Google Scholar</span>
+        </a>
+        {%- endif %}
 
-  <!-- News -->
-  {% if page.news -%}
-  <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit;">news</a></h2>
-  {%- include news.html %}
-  {%- endif %}
+        {%- if email_addr %}
+        <button type="button" id="copyEmailBtn" class="btn-secondary btn-email" data-email="{{ email_addr }}" title="Click to copy email address">
+          <span class="btn-email-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="opacity:0.8; flex-shrink:0;">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+            </svg>
+            <span id="emailText" class="btn-email-text">{{ email_addr }}</span>
+          </span>
+          <span class="btn-email-copy">
+            <span id="copyWord" class="label-mobile">Copy</span>
+            <svg id="copyIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+            </svg>
+            <svg id="checkIcon" class="is-hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+        </button>
+        {%- endif %}
+      </div>
 
-  <!-- Selected papers -->
-  {% if page.selected_papers -%}
-  <h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit;">selected publications</a></h2>
-  {%- include selected_papers.html %}
-  {%- endif %}
-
-  <!-- Social -->
-  {%- if page.social %}
-  <div class="social">
-    <div class="contact-icons">
-      {% include social.html %}
+      <!-- Office & Education Metadata Strip -->
+      {%- if page.office or page.education %}
+      <div class="hero-meta">
+        {%- if page.office %}
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>{{ page.office }}</span>
+        </div>
+        {%- endif %}
+        {%- if page.education %}
+        <div class="hero-meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" />
+          </svg>
+          <span>{{ page.education }}</span>
+        </div>
+        {%- endif %}
+      </div>
+      {%- endif %}
     </div>
 
-    <div class="contact-note">
-      {{ site.contact_note }}
+    <!-- Right Column: Desktop Portrait -->
+    <div class="hero-desktop-portrait">
+      <div class="portrait-frame portrait-desktop">
+        <img src="{{ portrait_src }}" alt="Portrait of {{ site.first_name }} {{ site.last_name }}" />
+      </div>
     </div>
-
   </div>
-  {%- endif %}
-</article>
+</section>
 
-</div>
+<!-- WORKING PAPERS SECTION -->
+<section id="working-papers" class="section-anchor section-block">
+  <div class="section-header">
+    <h2 class="section-heading">Working Papers</h2>
+    <button type="button" id="toggleWpAbstracts" class="action-chip">
+      <span id="toggleWpLabel">Expand all<span class="label-desktop"> abstracts</span></span>
+    </button>
+  </div>
+  {% include wp.html %}
+</section>
+
+<!-- PUBLICATIONS SECTION -->
+<section id="publications" class="section-anchor section-block">
+  <div class="section-header section-header--no-border">
+    <h2 class="section-heading">Publications</h2>
+    <button type="button" id="togglePubAbstracts" class="action-chip">
+      <span id="togglePubLabel">Expand all<span class="label-desktop"> abstracts</span></span>
+    </button>
+  </div>
+  {% include pubs.html %}
+</section>
+
+<!-- TEACHING SECTION -->
+<section id="teaching" class="section-anchor section-block section-block--last">
+  <div class="section-header">
+    <h2 class="section-heading">Teaching</h2>
+  </div>
+  {% include teaching.html %}
+</section>

@@ -1,0 +1,23 @@
+# Teaching (Instructor)
+# ---------------------
+# Add, remove, or update courses below. Optional field: url (e.g., course page or syllabus PDF).
+
+- course: "Industrial Economics"
+  level: "Undergraduate"
+  institution: "University of Macau"
+  terms: "Fall 2024"
+
+- course: "Game Theory"
+  level: "Undergraduate"
+  institution: "University of Macau"
+  terms: "Fall 2023, 2024"
+
+- course: "Law and Economics"
+  level: "Undergraduate"
+  institution: "University of Macau"
+  terms: "Fall 2023, 2024"
+
+- course: "Law and Economics"
+  level: "Undergraduate"
+  institution: "University of Maryland"
+  terms: "Summer 2021, 2022"

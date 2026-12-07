@@ -1,0 +1,184 @@
+# Publications
+# ------------
+# - `filters` controls the topic attribute buttons shown after "Selected" and "All Publications".
+# - Set `selected: true` on any paper to show it under the default "Selected" view.
+# - Add topic keys (matching `filters[].key`) under `topics:` to control attribute filtering.
+
+filters:
+  - key: contests
+    label: "Contests & Tournaments"
+  - key: auctions
+    label: "Auctions & Procurement"
+  - key: io
+    label: "Industrial Organization"
+
+papers:
+  - id: pub-et
+    title: "Selective Disclosure and Scoring Bias in Contests"
+    paper_url: "assets/papers/information%20and%20rule_v48.pdf"
+    coauthors:
+      - name: Hanming Fang
+        url: https://web.sas.upenn.edu/hfang/
+      - name: Qiang Fu
+        url: https://www.qiangfueconomics.net/
+      - name: Zenan Wu
+        url: https://www.zenanwu.com/
+    journal: "Economic Theory"
+    year: "Forthcoming"
+    selected: true
+    topics:
+      - contests
+    abstract: >-
+      Two ex ante identical players compete for a prize of a common, but initially unknown, value. A designer decides whether and how to disclose an informative signal of the prize’s value to players and sets the scoring rule. A fully symmetric contest—with symmetrically disclosed information and a neutral scoring rule—maximizes the expected total effort. However, a tilting-and-releveling contest may maximize the expected winner’s effort by distorting the contest in both dimensions to create dual asymmetry—i.e., by disclosing the signal privately to one player while biasing the scoring rule in favor of the other.
+    keywords:
+      - all-pay auction
+      - contest design
+      - information favoritism
+      - scoring bias
+
+  - id: pub-1
+    title: "Recurring Auctions with Costly Entry: Theory and Evidence"
+    paper_url: "https://doi.org/10.1257/mic.20230303"
+    coauthors:
+      - name: Qiyao Zhou
+        url: https://qiyaozhou.weebly.com/
+    journal: "American Economic Journal: Microeconomics"
+    year: 2026
+    selected: true
+    topics:
+      - auctions
+      - io
+    submitted_url: "assets/papers/Recurring_Auctions_v8_post_proof.pdf"
+    abstract: >-
+      Recurring auctions are ubiquitous for selling durable assets such as artwork and homes, with follow-up auctions held for unsold items. We investigate such auctions theoretically and empirically. Theoretical analysis demonstrates that recurring auctions outperform single-round auctions when buyers face entry costs, enhancing efficiency and revenue due to sorted entry of potential buyers. Optimal reserve price sequences are characterized. Empirical findings from home foreclosure auctions in China reveal significant annual gains in efficiency (3.40 billion USD, 16.60%) and revenue (2.97 billion USD, 15.92%) using recurring auctions compared with single-round auctions. Implementing optimal reserve prices can further improve efficiency (3.35%) and revenue (3.06%).
+    keywords:
+      - recurring auctions
+      - auction design
+      - sorting
+      - entry
+
+  - id: pub-el-2026
+    title: "Multi-prize Contests under Dual Utility"
+    paper_url: "https://www.sciencedirect.com/science/article/pii/S0165176526002533"
+    coauthors:
+      - name: Ruiqi Li
+      - name: Zenan Wu
+        url: https://www.zenanwu.com/
+    journal: "Economics Letters"
+    year: 2026
+    selected: false
+    topics:
+      - contests
+    abstract: >-
+      We analyze multi-prize nested Tullock contests with symmetric players and characterize the effort-maximizing prize allocation under Yaari’s (1987) dual theory. Our analysis yields several key results: (i) risk aversion tends to disincentivize effort in concentrated (top-heavy) prize structures; (ii) the optimal prize structure consistently features an egalitarian distribution, wherein prizes are allocated equally among winners; and (iii) the optimal number of prizes is non-decreasing in the degree of risk aversion. For sufficiently risk-averse players, it is optimal to award equal prizes to all but one participant.
+    keywords:
+      - multi-prize contests
+      - Tullock contest
+      - dual utility
+      - risk aversion
+
+  - id: pub-2
+    title: "Contests with Sequential Entry and Incomplete Information"
+    paper_url: "https://econtheory.org/ojs/index.php/te/article/viewFile/20240705/39124/1198"
+    coauthors:
+      - name: Qiang Fu
+        url: https://www.qiangfueconomics.net/
+      - name: Zenan Wu
+        url: https://www.zenanwu.com/
+      - name: Yuxuan Zhu
+    journal: "Theoretical Economics"
+    year: 2024
+    selected: true
+    topics:
+      - contests
+    abstract: >-
+      This paper provides a general study of a contest modeled as a multiplayer incomplete-information, all-pay auction with sequential entry. The contest consists of multiple periods. Players arrive and exert efforts sequentially to compete for a prize. They observe the efforts made by their earlier opponents, but not those of their contemporaneous or future rivals. We establish the existence and uniqueness of a symmetric perfect Bayesian equilibrium (PBE) and fully characterize the equilibrium. Based on the equilibrium result, we show that a later mover always secures a larger ex ante expected payoff. Further, we endogenize the timing of moves and show that all players choose to move in the last period in the unique equilibrium that survives iterated elimination of strictly dominated strategies (IESDS).
+    keywords:
+      - contest with sequential entry
+      - all-pay auction
+      - later-mover advantage
+      - endogenous timing
+
+  - id: pub-3
+    title: "Speculation in Procurement Auctions"
+    paper_url: "https://doi.org/10.1016/j.jet.2023.105692"
+    coauthors: []
+    journal: "Journal of Economic Theory"
+    year: 2023
+    selected: true
+    topics:
+      - auctions
+    submitted_url: "assets/papers/Speculation_Submitted.pdf"
+    slides_url: "assets/slides/speculation%20slides_v5.pdf"
+    abstract: >-
+      A speculator can take advantage of a procurement auction by acquiring items for sale before the auction. The accumulated market power can then be exercised in the auction and may lead to a large enough gain to cover the acquisition costs. I show that speculation always generates a positive expected profit in second-price auctions but could be unprofitable in first-price auctions. In the case where speculation is profitable in first-price auctions, it is more profitable in second-price auctions. This comparison in profitability is driven by different competition patterns in the two auction mechanisms: in first-price auctions, sellers who refuse to sell to the speculator bid more aggressively than in second-price auctions. In terms of welfare, speculation causes private value destruction and harms efficiency. Sellers benefit from the acquisition offer made by the speculator. Therefore, speculation comes at the expense of the auctioneer.
+    keywords:
+      - speculation
+      - procurement
+      - auction theory
+      - supply withholding
+
+  - id: pub-4
+    title: "Confidence Management in Contests"
+    paper_url: "https://onlinelibrary.wiley.com/doi/full/10.1111/jems.12569"
+    coauthors:
+      - name: Hanming Fang
+        url: https://web.sas.upenn.edu/hfang/
+      - name: Qiang Fu
+        url: https://www.qiangfueconomics.net/
+      - name: Zenan Wu
+        url: https://www.zenanwu.com/
+    journal: "Journal of Economics & Management Strategy"
+    year: 2023
+    selected: false
+    topics:
+      - contests
+      - io
+    submitted_url: "assets/papers/disagreement_contest_v42.pdf"
+    abstract: >-
+      An incumbent employee competes against a new hire for bonuses or promotions. The incumbent’s perception of the new hire’s ability distribution is biased. This bias can result in overconfidence or underconfidence. We show that debiasing may be counterproductive in incentivizing efforts. We then explore whether a firm that values employees’ efforts should disclose an informative signal about the new hire’s type and we characterize the conditions under which transparency or opacity is optimal for the firm. We further consider four extensions to the model. Our results contribute to the extensive discussion of confidence management and organizational transparency in firms.
+    keywords:
+      - confidence management
+      - information asymmetry
+      - contests
+      - effort incentives
+      - information disclosure
+
+  - id: pub-5
+    title: "Optimally Biased Tullock Contests"
+    paper_url: "https://doi.org/10.1016/j.jmateco.2020.10.004"
+    coauthors:
+      - name: Qiang Fu
+        url: https://www.qiangfueconomics.net/
+      - name: Zenan Wu
+        url: https://www.zenanwu.com/
+    journal: "Journal of Mathematical Economics"
+    year: 2021
+    selected: false
+    topics:
+      - contests
+    abstract: >-
+      This paper examines optimally biased Tullock contests. We consider a multi-player Tullock contest in which players differ in their prize valuations. The designer is allowed to impose identity-dependent treatments – i.e., multiplicative biases – to vary their relative competitiveness. The literature has been limited, because a closed-form solution to the equilibrium is in general unavailable when the number of contestants exceeds two, which nullifies the usual implicit programming approach. We develop an algorithmic technique adapted from the general approach of Fu and Wu (2020) and obtain a closed-form solution to the optimum that addresses a broad array of design objectives. We further analyze a resource allocation problem in a research tournament and adapt Fu and Wu’s (2020) approach to this noncanonical setting. Our analysis paves the way for future research in this vein.
+    keywords:
+      - contest design
+      - Tullock contest
+      - research tournament
+      - optimal bias
+
+  - id: pub-6
+    title: "Incentives in Lottery Contests with Draws"
+    paper_url: "https://doi.org/10.1016/j.econlet.2017.11.028"
+    coauthors:
+      - name: Zenan Wu
+        url: https://www.zenanwu.com/
+      - name: Xiruo Wang
+    journal: "Economics Letters"
+    year: 2018
+    selected: false
+    topics:
+      - contests
+    abstract: >-
+      We investigate the incentive consequences of introducing the possibility of draws into lottery contests. Equilibrium total effort unambiguously decreases when draws are introduced, whereas the equilibrium expected winner’s effort increases when the contestants’ valuations of the prize become sufficiently dispersed.
+    keywords:
+      - contest
+      - draw
