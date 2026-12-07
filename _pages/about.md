@@ -10,7 +10,7 @@ university: "University of Macau"
 email: "shanglyudeng@gmail.com"
 cv_pdf: "assets/pdf/CV_DENG_SHANGLYU.pdf"
 scholar_url: "https://scholar.google.com/citations?user=rmzBGk0AAAAJ&hl=en"
-office: "Room 3023, E21B · Taipa, Macau"
+office: "Room 3023, E21B · Univ. of Macau"
 education: "Ph.D. in Economics, Univ. of Maryland (2023)"
 
 profile:
