@@ -1,25 +1,16 @@
-    {% if site.footer_fixed %}
-    <footer class="fixed-bottom">
-      <div class="container mt-0">
-        &copy; Copyright {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}. {{ site.footer_text }}
-        {%- if site.impressum_path -%}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-        {%- endif -%}
-        {%- if site.last_updated -%}
-        Last updated: {{ "now" | date: '%B %d, %Y' }}.
-        {%- endif %}
-      </div>
-    </footer>
-    {%- else -%}
-    <footer class="sticky-bottom mt-5">
-      <div class="container">
-        &copy; Copyright {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}. {{ site.footer_text }}
-        {%- if site.impressum_path -%}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-        {%- endif -%}
-        {%- if site.last_updated -%}
-        Last updated: {{ "now" | date: '%B %d, %Y' }}.
-        {%- endif %}
-      </div>
-    </footer>
-    {%- endif %}
+<footer class="site-footer">
+  <div class="site-container site-footer-inner">
+    <div>
+      &copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }} &middot; University of Macau
+    </div>
+    <div class="footer-links">
+      {%- if site.email %}
+      <a href="mailto:{{ site.email }}">Email</a>
+      {%- endif %}
+      {%- if site.scholar_userid %}
+      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      {%- endif %}
+      <a href="https://econ.fss.um.edu.mo/" target="_blank" rel="noopener noreferrer">UM Economics</a>
+    </div>
+  </div>
+</footer>

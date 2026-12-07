@@ -1,0 +1,21 @@
+<ul class="teaching-list">
+  {%- for item in site.data.teaching %}
+  <li class="teaching-item">
+    <div class="teaching-top">
+      <div class="teaching-course">
+        {%- if item.url %}
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="paper-title-link">{{ item.course }}</a>
+        {%- else %}
+        {{ item.course }}
+        {%- endif %}
+      </div>
+      {%- if item.terms %}
+      <span class="teaching-terms">{{ item.terms }}</span>
+      {%- endif %}
+    </div>
+    <div class="teaching-meta">
+      {%- if item.level %}{{ item.level }}{% endif %}{%- if item.level and item.institution %} &middot; {% endif %}{%- if item.institution %}{{ item.institution }}{% endif -%}
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

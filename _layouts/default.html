@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang }}">
+<html lang="{{ site.lang }}" data-theme="light">
 
-  <!-- Head -->
   <head>
   {%- if page.redirect -%}
     <meta http-equiv="refresh" content="3; url={{ site.baseurl }}/" />
@@ -9,28 +8,16 @@
   {% include head.html %}
   </head>
 
-  <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body>
+    {% include header.html %}
 
-    <!-- Header -->
-    {%- include header.html %}
-
-    <!-- Content -->
-    <div class="container mt-5">
+    <main class="site-container site-main">
       {{ content }}
-    </div>
+    </main>
 
-    <!-- Footer -->
-    {%- include footer.html %}
+    {% include footer.html %}
 
-    <!-- JavaScripts -->
-    {% include scripts/jquery.html %}
-    {% include scripts/bootstrap.html %}
-    {% include scripts/masonry.html %}
-    {% include scripts/misc.html %}
-    {% include scripts/badges.html %}
-    {% include scripts/mathjax.html %}
+    <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
     {% include scripts/analytics.html %}
-    {% include scripts/progressBar.html %}
   </body>
 </html>

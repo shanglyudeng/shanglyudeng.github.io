@@ -1,135 +1,122 @@
-<div class="wp">
+<!-- Publications Filter Bar: Selected (default), All Publications, and Topic Attributes -->
+<div class="filter-bar-wrap">
+  <div class="filter-bar" role="tablist" aria-label="Filter publications">
+    <button type="button" class="filter-pill active" data-pub-filter="selected" role="tab" aria-selected="true">
+      Selected
+    </button>
+    <button type="button" class="filter-pill" data-pub-filter="all" role="tab" aria-selected="false">
+      All Publications
+    </button>
+    {%- if site.data.publications.filters and site.data.publications.filters.size > 0 %}
+    <span class="filter-sep" aria-hidden="true"></span>
+    {%- for filter in site.data.publications.filters %}
+    <button type="button" class="filter-pill" data-pub-filter="{{ filter.key }}" role="tab" aria-selected="false">
+      {{ filter.label }}
+    </button>
+    {%- endfor %}
+    {%- endif %}
+  </div>
+</div>
 
-  <style>
-    /* Hide default disclosure triangles and insert custom blue arrow icon for Abstract toggles */
-    summary.abstract-toggle {
-      list-style: none;
-    }
-    summary.abstract-toggle::-webkit-details-marker {
-      display: none;
-    }
-    summary.abstract-toggle::before {
-      content: '►';
-      color: blue;
-      font-weight: bold;
-      display: inline-block;
-      margin-right: 0.3em;
-    }
-    /* When a details element is open, show a down arrow */
-    details[open] summary.abstract-toggle::before {
-      content: '▼';
-    }
-  </style>
+<div id="pubList">
+  {%- for paper in site.data.publications.papers %}
+  {%- assign is_external_paper = false -%}
+  {%- assign paper_href = paper.paper_url -%}
+  {%- if paper_href contains '://' -%}
+    {%- assign is_external_paper = true -%}
+  {%- else -%}
+    {%- assign paper_href = paper_href | relative_url -%}
+  {%- endif -%}
+  <article class="paper-row{% unless paper.selected %} is-hidden{% endunless %}" data-selected="{% if paper.selected %}true{% else %}false{% endif %}" data-topics="{{ paper.topics | join: ',' }}">
+    <div class="paper-top">
+      <h3 class="paper-title">
+        <a href="{{ paper_href }}" target="_blank" rel="noopener noreferrer" class="paper-title-link">{{ paper.title }}</a>
+      </h3>
+    </div>
 
-  <ol>
+    <div class="paper-meta">
+      {%- if paper.coauthors and paper.coauthors.size > 0 -%}
+        {% include coauthors.html coauthors=paper.coauthors %}<span class="paper-meta-dot">&middot;</span>
+      {%- endif -%}
+      <span class="paper-journal">{{ paper.journal }}</span>{% if paper.year %}<span class="paper-meta-year">, {{ paper.year }}</span>{% endif %}
+    </div>
 
-    <li>
-      <a href="https://doi.org/10.1257/mic.20230303">“Recurring Auctions with Costly Entry: Theory and Evidence,”</a>
-      with <a href="https://qiyaozhou.weebly.com/" target="_blank">Qiyao Zhou</a>, <em style="color: #E06600; font-weight: bold;">American Economic Journal: Microeconomics</em>, 2026.
-      <details>
-        <!-- Abstract toggle uses native details/summary elements -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          Recurring auctions are ubiquitous for selling durable assets such as artwork and homes, with follow-up auctions held for unsold items. We investigate such auctions theoretically and empirically. Theoretical analysis demonstrates that recurring auctions outperform single-round auctions when buyers face entry costs, enhancing efficiency and revenue due to sorted entry of potential buyers. Optimal reserve price sequences are characterized. Empirical findings from home foreclosure auctions in China reveal significant annual gains in efficiency (3.40 billion USD, 16.60%) and revenue (2.97 billion USD, 15.92%) using recurring auctions compared with single-round auctions. Implementing optimal reserve prices can further improve efficiency (3.35%) and revenue (3.06%).
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> recurring auctions, auction design, sorting, entry</p>
-      <p>
-        <a href="assets/papers/Recurring_Auctions_v8_post_proof.pdf">[Submitted Version]</a>
-      </p>
-    </li>
+    <div class="paper-actions">
+      {%- if paper.abstract %}
+      <button type="button" class="action-chip abstract-btn" aria-expanded="false" aria-controls="abs-{{ paper.id }}">
+        <span>Abstract</span>
+        <svg class="chevron-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 8l4 4 4-4" />
+        </svg>
+      </button>
+      {%- endif %}
 
-    <li>
-      <a href="https://econtheory.org/ojs/index.php/te/article/viewFile/20240705/39124/1198">“Contests with Sequential Entry and Incomplete Information,”</a>
-      with <a href="https://www.qiangfueconomics.net/" target="_blank">Qiang Fu</a>, <a href="https://www.zenanwu.com/" target="_blank">Zenan Wu</a>, and Yuxuan Zhu,
-      <em style="color: #E06600; font-weight: bold;">Theoretical Economics</em>, 2024.
-      <details>
-        <!-- Abstract toggle uses native details/summary elements -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          This paper provides a general study of a contest modeled as a multiplayer incomplete-information, all-pay auction with sequential entry. The contest consists of multiple periods. Players arrive and exert efforts sequentially to compete for a prize. They observe the efforts made by their earlier opponents, but not those of their contemporaneous or future rivals. We establish the existence and uniqueness of a symmetric perfect Bayesian equilibrium (PBE) and fully characterize the equilibrium. Based on the equilibrium result, we show that a later mover always secures a larger ex ante expected payoff. Further, we endogenize the timing of moves and show that all players choose to move in the last period in the unique equilibrium that survives iterated elimination of strictly dominated strategies (IESDS).
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> contest with sequential entry, all-pay auction, later-mover advantage, endogenous timing</p>
-      <!--
-      <p>
-        <a href="https://econtheory.org/ojs/index.php/te/article/viewFile/20240705/39124/1198">[Submitted Version]</a>
-        <a href="https://econtheory.org/ojs/index.php/te/article/viewArticle/20240705/39124">[Supplemental Materials]</a>
-      </p>
-      -->
-    </li>
+      {%- if is_external_paper %}
+      <a href="{{ paper_href }}" target="_blank" rel="noopener noreferrer" class="action-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H9m8 0v8"/>
+        </svg>
+        <span class="label-mobile">Journal</span>
+        <span class="label-desktop">Published Version</span>
+      </a>
+      {%- else %}
+      <a href="{{ paper_href }}" target="_blank" rel="noopener noreferrer" class="action-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6"/>
+        </svg>
+        <span class="label-mobile">PDF</span>
+        <span class="label-desktop">Paper PDF</span>
+      </a>
+      {%- endif %}
 
-    <li>
-      <a href="https://doi.org/10.1016/j.jet.2023.105692">“Speculation in Procurement Auctions,”</a>
-      <em style="color: #E06600; font-weight: bold;">Journal of Economic Theory</em>, 2023.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          A speculator can take advantage of a procurement auction by acquiring items for sale before the auction. The accumulated market power can then be exercised in the auction and may lead to a large enough gain to cover the acquisition costs. I show that speculation always generates a positive expected profit in second-price auctions but could be unprofitable in first-price auctions. In the case where speculation is profitable in first-price auctions, it is more profitable in second-price auctions. This comparison in profitability is driven by different competition patterns in the two auction mechanisms: in first-price auctions, sellers who refuse to sell to the speculator bid more aggressively than in second-price auctions. In terms of welfare, speculation causes private value destruction and harms efficiency. Sellers benefit from the acquisition offer made by the speculator. Therefore, speculation comes at the expense of the auctioneer.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> speculation, procurement, auction theory, acquisition, supply reduction, supply withholding</p>
-      <p>
-        <a href="assets/papers/Speculation_Submitted.pdf">[Submitted Version]</a>
-        <a href="assets/slides/speculation slides_v5.pdf">[Slides]</a>
-      </p>
-    </li>
+      {%- if paper.submitted_url %}
+      {%- assign sub_href = paper.submitted_url -%}
+      {%- unless sub_href contains '://' -%}
+        {%- assign sub_href = sub_href | relative_url -%}
+      {%- endunless %}
+      <a href="{{ sub_href }}" target="_blank" rel="noopener noreferrer" class="action-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6"/>
+        </svg>
+        <span class="label-mobile">PDF</span>
+        <span class="label-desktop">Submitted Version</span>
+      </a>
+      {%- endif %}
 
-    <li>
-      <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jems.12569">“Confidence Management in Contests,”</a>
-      with <a href="https://web.sas.upenn.edu/hfang/" target="_blank">Hanming Fang</a>, <a href="https://www.qiangfueconomics.net/" target="_blank">Qiang Fu</a>, and <a href="https://www.zenanwu.com/" target="_blank">Zenan Wu</a>, <em style="color: #E06600; font-weight: bold;">Journal of Economics &amp; Management Strategy</em>, 2023.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          An incumbent employee competes against a new hire for bonuses or promotions. The incumbent’s perception of the new hire’s ability distribution is biased. This bias can result in overconfidence or underconfidence. We show that debiasing may be counterproductive in incentivizing efforts. We then explore whether a firm that values employees’ efforts should disclose an informative signal about the new hire’s type and we characterize the conditions under which transparency or opacity is optimal for the firm. We further consider four extensions to the model. Our results contribute to the extensive discussion of confidence management and organizational transparency in firms.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> confidence management, information asymmetry, contests, effort incentives, information disclosure</p>
-      <p>
-        <a href="assets/papers/disagreement_contest_v42.pdf">[Submitted Version]</a>
-      </p>
-    </li>
+      {%- if paper.slides_url %}
+      {%- assign slides_href = paper.slides_url -%}
+      {%- unless slides_href contains '://' -%}
+        {%- assign slides_href = slides_href | relative_url -%}
+      {%- endunless %}
+      <a href="{{ slides_href }}" target="_blank" rel="noopener noreferrer" class="action-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="12" rx="2"/>
+          <path stroke-linecap="round" d="M8 20h8M12 16v4"/>
+        </svg>
+        <span>Slides</span>
+      </a>
+      {%- endif %}
+    </div>
 
-    <li>
-      <a href="https://doi.org/10.1016/j.jmateco.2020.10.004">“Optimally Biased Tullock Contests,”</a>
-      with <a href="https://www.qiangfueconomics.net/" target="_blank">Qiang Fu</a> and <a href="https://www.zenanwu.com/" target="_blank">Zenan Wu</a>, <em style="color: #E06600; font-weight: bold;">Journal of Mathematical Economics</em>, 2021.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          This paper examines optimally biased Tullock contests. We consider a multi-player Tullock contest in which players differ in their prize valuations. The designer is allowed to impose identity-dependent treatments – i.e., multiplicative biases – to vary their relative competitiveness. The literature has been limited, because a closed-form solution to the equilibrium is in general unavailable when the number of contestants exceeds two, which nullifies the usual implicit programming approach. We develop an algorithmic technique adapted from the general approach of Fu and Wu (2020) and obtain a closed-form solution to the optimum that addresses a broad array of design objectives. We further analyze a resource allocation problem in a research tournament and adapt Fu and Wu’s (2020) approach to this noncanonical setting. Our analysis paves the way for future research in this vein.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> contest design, Tullock contest, research tournament, optimal bias</p>
-      <!--
-      <p>
-        <a href="https://ideas.repec.org/a/eee/mateco/v92y2021icp10-21.html">[Submitted Version]</a>
-        <a href="#">[Supplemental Materials]</a>
-      </p>
-      -->
-    </li>
-
-    <li>
-      <a href="https://doi.org/10.1016/j.econlet.2017.11.028">“Incentives in Lottery Contests with Draws,”</a>
-      with <a href="https://www.zenanwu.com/" target="_blank">Zenan Wu</a> and Xiruo Wang, <em style="color: #E06600; font-weight: bold;">Economics Letters</em>, 2018.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          We investigate the incentive consequences of introducing the possibility of draws into lottery contests. Equilibrium total effort unambiguously decreases when draws are introduced, whereas the equilibrium expected winner’s effort increases when the contestants’ valuations of the prize become sufficiently dispersed.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> contest, draw</p>
-      <!--
-      <p>
-        <a href="https://ideas.repec.org/a/eee/ecolet/v163y2018icp1-5.html">[Submitted Version]</a>
-        <a href="#">[Supplemental Materials]</a>
-      </p>
-      -->
-    </li>
-
-  </ol>
-
+    {%- if paper.abstract %}
+    <div id="abs-{{ paper.id }}" class="abstract-panel" aria-hidden="true">
+      <div>
+        <div class="abstract-inner">
+          <p>{{ paper.abstract }}</p>
+          {%- if paper.keywords and paper.keywords.size > 0 %}
+          <div class="abstract-keywords">
+            <span class="abstract-keywords-label">Keywords:</span>
+            {%- for kw in paper.keywords %}
+            <span class="kw-tag">{{ kw }}</span>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+    {%- endif %}
+  </article>
+  {%- endfor %}
 </div>

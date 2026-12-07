@@ -1,109 +1,82 @@
-<div class="wp">
+<div id="wpList">
+  {%- for paper in site.data.working_papers %}
+  {%- assign paper_href = paper.paper_url -%}
+  {%- unless paper_href contains '://' -%}
+    {%- assign paper_href = paper_href | relative_url -%}
+  {%- endunless -%}
+  <article class="paper-row">
+    {%- if paper.status %}
+    <div class="paper-status-mobile">
+      <span class="status-pill">{{ paper.status }}</span>
+    </div>
+    {%- endif %}
 
-  <style>
-    /* Hide default disclosure triangles and insert custom blue arrow icon for Abstract toggles */
-    summary.abstract-toggle {
-      list-style: none;
-    }
-    summary.abstract-toggle::-webkit-details-marker {
-      display: none;
-    }
-    summary.abstract-toggle::before {
-      content: '►';
-      color: blue;
-      font-weight: bold;
-      display: inline-block;
-      margin-right: 0.3em;
-    }
-    /* When a details element is open, show a down arrow */
-    details[open] summary.abstract-toggle::before {
-      content: '▼';
-    }
-  </style>
+    <div class="paper-top">
+      <h3 class="paper-title">
+        <a href="{{ paper_href }}" target="_blank" rel="noopener noreferrer" class="paper-title-link">{{ paper.title }}</a>
+      </h3>
+      {%- if paper.status %}
+      <span class="status-pill paper-badge-desktop">{{ paper.status }}</span>
+      {%- endif %}
+    </div>
 
-  <ol>
+    {%- if paper.coauthors and paper.coauthors.size > 0 %}
+    <div class="paper-meta">
+      {% include coauthors.html coauthors=paper.coauthors %}
+    </div>
+    {%- endif %}
 
-    <li>
-      <a href="assets/papers/rent_dissipation_dynamic_multibattle_contests.pdf">“On Rent Dissipation in Dynamic Multi-battle Contests,”</a>
-      with <a href="https://www.qiangfueconomics.net/" target="_blank">Qiang Fu</a>, Junchi Li, and <a href="https://www.zenanwu.com/" target="_blank">Zenan Wu</a>.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          We study dynamic multi-battle contests and examine how the contest structure shapes dynamic incentives and determines the extent of rent dissipation. A discouragement effect often arises—such as in tug-of-war and best-of-K contests—preventing full rent dissipation even when the series can extend infinitely. We identify a structural property, exchangeability, that contributes to the effect. Leveraging this insight, we establish a necessary and sufficient condition for almost-full rent dissipation. As an application, we introduce the iterated incumbency contest, which illustrates how volatility in the surrounding environment sustains dynamic incentives and generates almost-full rent dissipation, and thus offers insights into various competitive phenomena.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> dynamic competition, contests, rent dissipation</p>
-      <p>
-        <a href="assets/slides/Multibattle_Slides_v7_30mins.pdf">[Slides]</a>
-      </p>
-    </li>
+    <div class="paper-actions">
+      {%- if paper.abstract %}
+      <button type="button" class="action-chip abstract-btn" aria-expanded="false" aria-controls="abs-{{ paper.id }}">
+        <span>Abstract</span>
+        <svg class="chevron-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 8l4 4 4-4" />
+        </svg>
+      </button>
+      {%- endif %}
 
-    <li>
-      <a href="assets/papers/diversion_networks_horizontal_acquisitions.pdf">“Diversion Networks and Horizontal Acquisitions,”</a>
-      with Athos Carvalho, <a href="https://www.marioleccese.com/" target="_blank">Mario Leccese</a>, and <a href="https://mloseto.github.io/" target="_blank">Marco Loseto</a>.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          We develop a network-based screening framework to evaluate the effects of horizontal acquisitions. We show that the effect of a change in ownership can be locally decomposed into an upward-pricing-pressure (UPP) component and a network-centrality component that captures how pricing pressure propagates through the network implied by products' diversion ratios. For full mergers, the change in network centrality summarizes the unilateral effect, yielding a screening statistic with modest computational requirements. Using data from the European automobile industry, we show that changes in centrality provide substantial incremental explanatory power for predicted price effects beyond both UPP indices and changes in concentration. In screening exercises, we quantify the gains from adopting centrality-based rules, including one that can be computed without price data.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> diversion ratio, network centrality, antitrust, merger screening</p>
-    </li>
+      <a href="{{ paper_href }}" target="_blank" rel="noopener noreferrer" class="action-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6"/>
+        </svg>
+        <span class="label-mobile">PDF</span>
+        <span class="label-desktop">Paper PDF</span>
+      </a>
 
-    <li>
-      <a href="assets/papers/dynamic_seller_competition_jpe_micro.pdf">“Dynamic Seller Competition When Buyers Have Bargaining Power,”</a>
-      with <a href="https://jiadun.weebly.com/" target="_blank">Dun Jia</a>, <a href="https://www.marioleccese.com/" target="_blank">Mario Leccese</a>, and <a href="https://www.econ.umd.edu/facultyprofile/sweeting/andrew" target="_blank">Andrew Sweeting</a>. Under revision requested by <em style="color: #E06600; font-weight: bold;">JPE Micro</em>.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          Existing models of dynamic competition assume that buyers are price-takers. We extend a well-known duopoly model where learning-by-doing lowers sellers’ costs to allow for Nash-in-Nash bargaining, and we show how buyer bargaining power and dynamics combine to affect market structure, efficiency and the recommendations of two stylized policy analyses. Moderate buyer bargaining power often increases the dynamic incentives of a leader relative to those of a laggard, as the leader will expect its lead to last longer. This can cause predicted outcomes and policy recommendations to be quite different from predictions that ignore dynamics or ignore bargaining power.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> dynamic competition, learning-by-doing, bargaining power, buyer power, multiple equilibria, dynamic incentives, subsidies, horizontal mergers</p>
-    </li>
+      {%- if paper.slides_url %}
+      {%- assign slides_href = paper.slides_url -%}
+      {%- unless slides_href contains '://' -%}
+        {%- assign slides_href = slides_href | relative_url -%}
+      {%- endunless %}
+      <a href="{{ slides_href }}" target="_blank" rel="noopener noreferrer" class="action-chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="12" rx="2"/>
+          <path stroke-linecap="round" d="M8 20h8M12 16v4"/>
+        </svg>
+        <span>Slides</span>
+      </a>
+      {%- endif %}
+    </div>
 
-    <li>
-      <a href="assets/papers/contests_with_interpersonal_projection.pdf">“Contests with Interpersonal Projection,”</a>
-      with <a href="https://www.zenanwu.com/" target="_blank">Zenan Wu</a> and Zeyu Xing. 
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          Gagnon-Bartsch, Pagnozzi, and Rosato (2021) study projection bias in auctions in which only the winner pays. Motivated by unconditional investments in real-world competitions, we introduce a loser-pay component and analyze the resulting contests under projection bias. Assuming rationality, the loser-pay fraction &theta;&mdash;interpreted as required preliminary work&mdash;reduces the expected winner’s effort (which corresponds to the completed project’s quality) under both first- and second-price winner-pay rules. However, we show that under the second-price rule, projection bias can cause the expected winner’s effort to initially increase with &theta;. Conversely, under the first-price rule, the expected winner’s effort monotonically decreases in &theta; despite the presence of projection bias. Nevertheless, first-price contests consistently yield higher expected winner’s effort than second-price contests for any given &theta; and degree of projection bias. We also provide comparative statics and cross-format comparisons for the expected total effort.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> contests, procurement, projection bias, total effort, winner’s effort, hybrid payment rule</p>
-    </li>
-
-    <li>
-      <a href="assets/papers/information and rule_v48.pdf">“Selective Disclosure and Scoring Bias in Contests,”</a>
-      with <a href="https://web.sas.upenn.edu/hfang/" target="_blank">Hanming Fang</a>, <a href="https://www.qiangfueconomics.net/" target="_blank">Qiang Fu</a>, and <a href="https://www.zenanwu.com/" target="_blank">Zenan Wu</a>, R&amp;R at <em style="color: #E06600; font-weight: bold;">ET</em>.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          Two ex ante identical players compete for a prize of a common, but initially unknown, value. A designer decides whether and how to disclose an informative signal of the prize’s value to players and sets the scoring rule. A fully symmetric contest—with symmetrically disclosed information and a neutral scoring rule—maximizes the expected total effort. However, a tilting-and-releveling contest may maximize the expected winner’s effort by distorting the contest in both dimensions to create dual asymmetry—i.e., by disclosing the signal privately to one player while biasing the scoring rule in favor of the other.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> all-pay auction, contest design, information favoritism, scoring bias</p>
-    </li>
-
-    <li>
-      <a href="assets/papers/joint_bidding_and_info_frictions_v24.pdf">“Combinatorial versus Holistic Procurement: The Role of Information Frictions,”</a>
-      with <a href="https://www.qiangfueconomics.net/" target="_blank">Qiang Fu</a> and <a href="https://www.zenanwu.com/" target="_blank">Zenan Wu</a>, R&amp;R at <em style="color: #E06600; font-weight: bold;">IJIO</em>.
-      <details>
-        <!-- Make the abstract toggle look like a button -->
-        <summary class="abstract-toggle"><strong style="font-weight: 800;">Abstract</strong></summary>
-        <p>
-          Large-scale infrastructure projects often involve multiple component tasks and require a range of skills. When procuring such projects, an auctioneer can either organize a combinatorial auction—which allows a firm to bid on the entire project or on individual components as independent entities—or require holistic proposals, whereby specialized firms form consortia to pool their expertise and bid jointly. This paper compares the performance of these two auction formats. In the absence of information frictions, a holistic procurement auction outperforms a combinatorial auction and achieves full allocative efficiency at lower procurement prices. However, information frictions lead to non-assortative matching of firms or strategic behavior within consortia, which may cause the holistic procurement to underperform the combinatorial auction in terms of allocative efficiency and procurement price.
-        </p>
-      </details>
-      <p><strong style="font-weight: 800;">Keywords:</strong> procurement auctions, complementarity, joint bidding, information frictions, VCG auction</p>
-    </li>
-
-  </ol>
-
+    {%- if paper.abstract %}
+    <div id="abs-{{ paper.id }}" class="abstract-panel" aria-hidden="true">
+      <div>
+        <div class="abstract-inner">
+          <p>{{ paper.abstract }}</p>
+          {%- if paper.keywords and paper.keywords.size > 0 %}
+          <div class="abstract-keywords">
+            <span class="abstract-keywords-label">Keywords:</span>
+            {%- for kw in paper.keywords %}
+            <span class="kw-tag">{{ kw }}</span>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+    {%- endif %}
+  </article>
+  {%- endfor %}
 </div>
