@@ -498,6 +498,7 @@ html[data-theme=dark] .icon-moon {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) 185px;
     gap: 1.75rem;
+    align-items: center;
   }
 }
 @media (min-width: 860px) {
