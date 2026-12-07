@@ -25,7 +25,7 @@ papers:
         url: https://www.zenanwu.com/
     journal: "Economic Theory"
     year: "Forthcoming"
-    selected: true
+    selected: false
     topics:
       - contests
     abstract: >-
